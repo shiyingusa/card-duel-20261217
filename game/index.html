@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a lantern-lit card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sky"></div>
+  <div id="lanterns" aria-hidden="true"></div>
+
+  <header id="foe-bar" class="bar">
+    <div class="who">
+      <div class="portrait foe-portrait" aria-hidden="true"><span>♞</span></div>
+      <div>
+        <div class="name">THE LANTERN KEEPER</div>
+        <div class="sub" id="foe-sub">Keeper of the ninth gate</div>
+      </div>
+    </div>
+    <div class="vitals">
+      <div class="vital life"><span class="vlabel">LIFE</span><span class="vnum" id="foe-life">32</span><div class="track"><div class="fill foe-fill" id="foe-life-fill"></div></div></div>
+      <div class="vital shield"><span class="vlabel">SHIELD</span><span class="vnum" id="foe-shield">0</span></div>
+      <div class="vital energy"><span class="vlabel">EMBER</span><span class="pips" id="foe-pips"></span></div>
+      <div class="vital deck"><span class="vlabel">DECK</span><span class="vnum" id="foe-deck">25</span></div>
+    </div>
+  </header>
+
+  <section id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></section>
+
+  <section id="arena">
+    <div id="arena-left">
+      <div id="turn-banner">YOUR TURN</div>
+      <div id="round-label">Round 1 · First to snuff the other's lantern wins</div>
+      <div id="resonance">Resonance: play two cards of one suit in a row for +2 power</div>
+    </div>
+    <div id="played-slot">
+      <div id="played-card" class="played-empty">No card played yet</div>
+    </div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section id="player-hand" class="hand player-hand" aria-label="Your hand"></section>
+
+  <footer id="player-bar" class="bar">
+    <div class="who">
+      <div class="portrait you-portrait" aria-hidden="true"><span>✦</span></div>
+      <div>
+        <div class="name">YOU · THE WANDERER</div>
+        <div class="sub">Click a card to play it · keys 1–7 play · E ends turn</div>
+      </div>
+    </div>
+    <div class="vitals">
+      <div class="vital life"><span class="vlabel">LIFE</span><span class="vnum" id="you-life">32</span><div class="track"><div class="fill you-fill" id="you-life-fill"></div></div></div>
+      <div class="vital shield"><span class="vlabel">SHIELD</span><span class="vnum" id="you-shield">0</span></div>
+      <div class="vital energy"><span class="vlabel">EMBER</span><span class="pips" id="you-pips"></span></div>
+      <div class="vital deck"><span class="vlabel">DECK</span><span class="vnum" id="you-deck">25</span></div>
+    </div>
+    <button id="end-turn" type="button">End Turn ▸</button>
+  </footer>
+
+  <div id="floaters" aria-hidden="true"></div>
+
+  <div id="overlay" class="show">
+    <div id="overlay-card">
+      <div id="ov-kicker">A LANTERN-LIT CARD DUEL</div>
+      <h1 id="ov-title">EMBERFALL<br>DUEL</h1>
+      <div id="ov-fan" aria-hidden="true"></div>
+      <p id="ov-text">Outplay the Lantern Keeper across the ember table. Spend ember to strike, shield and mend — chain one suit twice for <b>Resonance +2</b>. Snuff the Keeper's lantern before yours goes dark.</p>
+      <div id="ov-stats"></div>
+      <button id="ov-button" type="button">⚔ &nbsp;Begin the Duel</button>
+      <div id="ov-keys">Mouse or keys 1–7 to play a card · E end turn · M sound · R restart</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
